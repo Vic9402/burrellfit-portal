@@ -1,0 +1,814 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0b0a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Burrell Fitness">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="data:,">
+<title>Portal del Cliente — BURRELL FITNESS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- La fuente se carga SIN bloquear la página: si la conexión es lenta o el archivo se abre
+     sin internet (archivo de WhatsApp), el portal se ve al instante con la fuente del sistema
+     y la tipografía de marca entra sola cuando la fuente termina de cargar. Antes este
+     <link> normal dejaba la pantalla en blanco hasta que Google Fonts respondía. -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap"></noscript>
+<style>
+:root{
+  --bg:#0a0b0a; --bg2:#111311; --panel:#171917; --panel2:#1e211e; --line:#2a2e2a;
+  --text:#f2f3ef; --muted:#a8ada5; --faint:#7c8279;
+  --green:#b8f135; --green-d:#8bc71e; --green-ink:#111500;
+  --gold:#c9a86a; --red:#ff6b5e; --wa:#25d366;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Barlow",system-ui,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.cond{font-family:"Barlow Condensed","Arial Narrow","Barlow",sans-serif;letter-spacing:.02em;text-transform:uppercase;line-height:1.05;margin:0}
+a{color:var(--green)}
+button,input,select,textarea{font:inherit}
+button,[role="button"],select,input:not([type="checkbox"]){min-height:48px}
+button,.tab,.chip{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+input,select,textarea{font-size:16px} /* 16px evita el zoom automático de Safari al tocar un campo */
+input,textarea{-webkit-appearance:none;appearance:none}
+.wrap{max-width:1060px;margin:0 auto;padding:0 18px 56px}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;border-bottom:3px solid var(--green);background:
+  radial-gradient(700px 320px at 85% -60px, rgba(184,241,53,.16), transparent 60%),
+  linear-gradient(180deg,#131613,#0a0b0a)}
+.hero-in{max-width:1060px;margin:0 auto;padding:34px 18px 30px}
+.brand{display:flex;align-items:center;gap:14px}
+.mark{width:54px;height:54px;flex:none;background:var(--green);color:var(--green-ink);display:grid;place-items:center;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:32px;border-radius:10px;box-shadow:4px 4px 0 var(--gold)}
+.brand-name{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:30px;letter-spacing:.04em;line-height:.95}
+.brand-name span{color:var(--green)}
+.brand-sub{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-top:3px}
+.hero h1{font-size:clamp(38px,7vw,64px);font-weight:800;margin-top:26px;max-width:640px}
+.hero h1 em{font-style:normal;color:var(--green)}
+.hero p.lead{color:#d6d9d1;max-width:560px;font-size:17px;margin:12px 0 0}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;cursor:pointer;text-decoration:none;font-weight:700;font-size:16px;padding:13px 20px;border-radius:10px;min-height:52px;transition:transform .12s, background .12s}
+.btn:active{transform:scale(.98)}
+.btn-green{background:var(--green);color:var(--green-ink)}
+.btn-green:hover{background:#c8ff4d}
+.btn-ghost{background:transparent;color:var(--text);border:1.5px solid #3a3f3a}
+.btn-ghost:hover{border-color:var(--green);color:var(--green)}
+.btn-wa{background:var(--wa);color:#062b16}
+.btn-dark{background:#262926;color:var(--text);border:1px solid var(--line)}
+.btn-sm{min-height:44px;padding:9px 15px;font-size:15px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+
+/* STEPS */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0 8px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.step b.num{font-family:"Barlow Condensed";font-size:30px;color:var(--green);display:block;line-height:1}
+.step h3{font-size:19px;margin:8px 0 5px}
+.step p{margin:0;color:var(--muted);font-size:14.5px}
+
+/* TABS */
+.tabs{display:flex;gap:8px;margin:28px 0 0;flex-wrap:wrap}
+.tab{flex:1;min-width:140px;background:var(--panel);border:1px solid var(--line);color:var(--muted);border-radius:12px 12px 0 0;border-bottom:0;padding:14px 10px;font-weight:700;font-size:16px;cursor:pointer;font-family:"Barlow Condensed";letter-spacing:.04em;text-transform:uppercase;font-size:18px}
+.tab.active{background:var(--panel2);color:var(--green);box-shadow:inset 0 3px 0 var(--green)}
+.card{background:var(--panel2);border:1px solid var(--line);border-radius:0 0 var(--radius) var(--radius);padding:26px 22px 28px}
+.view{display:none}
+.view.active{display:block}
+.view h2{font-size:28px}
+.view .sub{color:var(--muted);margin:6px 0 20px;max-width:620px}
+
+/* FORM */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+.field label{font-weight:600;font-size:14.5px}
+.field label .req{color:var(--green)}
+.field .hint{font-size:13px;color:var(--faint)}
+.field input,.field select,.field textarea{background:#121412;border:1.5px solid #333833;border-radius:10px;color:var(--text);padding:12px 13px;width:100%}
+.field textarea{min-height:84px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--green)}
+.field.err input,.field.err select,.field.err textarea{border-color:var(--red)}
+.err-msg{display:none;color:var(--red);font-size:13px;font-weight:600}
+.field.err .err-msg{display:block}
+
+/* OPCIONES TÁCTILES (sustituyen a los menús desplegables, que fallan en iPhone) */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{flex:1 1 auto;background:#121412;border:1.5px solid #333833;color:var(--text);border-radius:10px;padding:12px 14px;font-weight:600;font-size:16px;cursor:pointer;min-height:48px}
+.chip[aria-pressed="true"]{background:var(--green);color:var(--green-ink);border-color:var(--green)}
+.field.err .chip{border-color:var(--red)}
+.field.err .chip[aria-pressed="true"]{border-color:var(--green)}
+
+/* AVISO VISTA PREVIA / AYUDA IPHONE */
+.aviso-js{background:#2a1512;border-bottom:2px solid var(--red);color:#ffb4a8;padding:14px 18px;font-size:15px;text-align:center}
+.aviso-js b{color:#fff}
+.ios-help{background:#191a12;border:1px solid #4d4626;border-radius:var(--radius);padding:16px 18px;margin:26px 0 0;color:#e6d9ae}
+.ios-help summary{cursor:pointer;font-family:"Barlow Condensed";font-size:19px;letter-spacing:.04em;text-transform:uppercase;color:var(--gold);font-weight:700;min-height:32px}
+.ios-help ol{margin:10px 0 4px;padding-left:22px;color:#d9cf9f;font-size:15px}
+.ios-help ol li{margin-bottom:6px}
+.ios-help b{color:#fff}
+.divider{display:flex;align-items:center;gap:12px;margin:22px 0 4px;color:var(--gold);font-family:"Barlow Condensed";letter-spacing:.14em;text-transform:uppercase;font-size:15px;font-weight:700}
+.divider::after{content:"";flex:1;height:1px;background:var(--line)}
+.imc-box{background:#12140d;border:1px dashed #4a5522;border-radius:10px;padding:13px 15px;font-size:15px;color:#dfe8c8}
+.imc-box b{color:var(--green);font-size:19px}
+.form-actions{margin-top:22px;display:flex;flex-direction:column;gap:10px}
+.legal{font-size:13.5px;color:var(--faint);text-align:center}
+.alert{display:none;border-radius:10px;padding:14px 16px;font-size:15px;margin-bottom:16px}
+.alert.show{display:block}
+.alert.error{background:#2a1512;border:1px solid #6e2a22;color:#ffb4a8}
+.alert.ok{background:#17240a;border:1px solid #47650f;color:#d3f79a}
+
+/* SUCCESS */
+.success-head{text-align:center;padding:6px 0 4px}
+.success-head .check{width:64px;height:64px;margin:0 auto 12px;border-radius:50%;background:var(--green);color:var(--green-ink);display:grid;place-items:center;font-size:32px;font-weight:800}
+.code-box{background:#0e100c;border:1.5px solid var(--green-d);border-radius:12px;padding:18px;text-align:center;margin:18px 0}
+.code-box .lbl{font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.code-box .code{font-family:"Barlow Condensed";font-size:38px;font-weight:800;letter-spacing:.08em;color:var(--green);margin:4px 0}
+.code-box p{margin:0;color:var(--muted);font-size:14px}
+.summary{background:#121412;border:1px solid var(--line);border-radius:12px;padding:6px 18px;margin:16px 0}
+.summary dl{margin:0}
+.summary .row{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid #232623}
+.summary .row:last-child{border-bottom:0}
+.summary dt{color:var(--muted);font-size:14.5px}
+.summary dd{margin:0;font-weight:600;text-align:right}
+.import-code{width:100%;background:#0c0d0c;border:1px solid var(--line);border-radius:10px;color:#9fb08a;padding:11px;font-family:ui-monospace,Menlo,monospace;font-size:11.5px;word-break:break-all;min-height:70px}
+.stack{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.row-btns{display:flex;gap:10px;flex-wrap:wrap}
+.row-btns .btn{flex:1;min-width:150px}
+
+/* PROFILE / PROGRESS */
+.profile-head{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.avatar{width:62px;height:62px;border-radius:50%;background:var(--green);color:var(--green-ink);display:grid;place-items:center;font-family:"Barlow Condensed";font-weight:800;font-size:26px;flex:none}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+.stat{background:#121412;border:1px solid var(--line);border-radius:12px;padding:14px}
+.stat .v{font-family:"Barlow Condensed";font-size:27px;font-weight:800;color:var(--text);line-height:1}
+.stat .v small{font-size:15px;color:var(--muted);font-weight:600}
+.stat .k{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);font-weight:700;margin-top:5px}
+.progress-track{background:#0e0f0e;border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:18px}
+.progress-track h3{font-size:19px;margin-bottom:8px}
+.bar{height:12px;background:#262926;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green-d),var(--green));border-radius:99px;transition:width .5s}
+.empty{border:1.5px dashed #3a4038;border-radius:12px;padding:22px;text-align:center;color:var(--muted)}
+.empty b{color:var(--text);display:block;font-size:17px;margin-bottom:4px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:10px 8px;text-align:left;border-bottom:1px solid #262926}
+th{color:var(--gold);font-size:12.5px;letter-spacing:.1em;text-transform:uppercase}
+.routine-day{background:#121412;border:1px solid var(--line);border-radius:10px;padding:13px 15px;margin-bottom:9px}
+.routine-day b{color:var(--green)}
+.notice{background:#191a12;border:1px solid #4d4626;border-radius:10px;padding:13px 15px;color:#e6d9ae;font-size:14.5px;margin-top:16px}
+footer{margin-top:34px;text-align:center;color:var(--faint);font-size:13.5px}
+footer .slogan{color:var(--gold);font-family:"Barlow Condensed";letter-spacing:.16em;text-transform:uppercase;font-size:15px}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(140px);visibility:hidden;background:var(--green);color:var(--green-ink);font-weight:700;padding:13px 20px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.5);transition:transform .25s,visibility .25s;z-index:50;max-width:92vw;text-align:center;pointer-events:none}
+.toast.show{transform:translateX(-50%) translateY(0);visibility:visible}
+@media (max-width:720px){
+  .steps{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr}
+  .stat-grid{grid-template-columns:1fr 1fr}
+  .card{padding:20px 15px 24px}
+  .tab{min-width:0;font-size:14px;padding:12px 2px;letter-spacing:0}
+  .hero-in{padding-top:24px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<div class="aviso-js" id="aviso-js"><b>Estás viendo una vista previa.</b> Así los botones no funcionan. Si te enviaron este portal como archivo, ábrelo en <b>Safari</b>: en WhatsApp toca el archivo, luego el botón de compartir y elige <b>«Abrir en Safari»</b> (o guárdalo en Archivos y ábrelo desde ahí con Safari). Después vuelve a esta página y regístrate normal.</div>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="brand">
+      <div class="mark">B</div>
+      <div>
+        <div class="brand-name">BURRELL <span>FITNESS</span></div>
+        <div class="brand-sub">Portal del Cliente</div>
+      </div>
+    </div>
+    <h1>Tu espacio, <em>tus datos</em>, tu progreso</h1>
+    <p class="lead">Este es el portal para clientes de BURRELL FITNESS. Crea tu usuario, deja tus datos personales y envíaselos a tu entrenador por WhatsApp. Más adelante entras con el mismo usuario y ves tus resultados con el código de progreso <b>BF-PROG-</b> que te envía tu entrenador: ese código trae dentro tu peso, tus medidas, tu rutina y tu evolución, en solo lectura.</p>
+    <div class="hero-cta">
+      <button class="btn btn-green" data-goto="registro">Crear mi usuario →</button>
+      <button class="btn btn-ghost" data-goto="entrar">Ya soy cliente, entrar</button>
+    </div>
+    <p style="margin:16px 0 0;font-size:13.5px;color:var(--gold);font-weight:600;letter-spacing:.06em">✓ VERSIÓN ACTUALIZADA · 23 DE NOVIEMBRE DE 2026 — YA ACEPTA TU CÓDIGO BF-PROG- Y TU CÓDIGO PERSONAL, TAMBIÉN EN IPHONE</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section class="steps" aria-label="Cómo funciona">
+    <div class="step"><b class="num">01</b><h3>Regístrate</h3><p>Crea tu usuario y llena solo tus datos personales. Toma 2 minutos.</p></div>
+    <div class="step"><b class="num">02</b><h3>Envíalo por WhatsApp</h3><p>Al terminar se genera tu mensaje listo para tu entrenador, con tu código de cliente para que te agregue a su sistema.</p></div>
+    <div class="step"><b class="num">03</b><h3>Mira tu progreso</h3><p>Tu entrenador registra tu peso y tus medidas. Con tu código de progreso BF-PROG- ves aquí tus resultados y tu evolución, sin poder cambiar nada.</p></div>
+  </section>
+
+  <details class="ios-help" id="ios-help">
+    <summary>¿Tienes iPhone y no puedes entrar? Toca aquí</summary>
+    <ol>
+      <li><b>No uses la vista previa de WhatsApp.</b> Si abriste el portal desde el chat y los botones no responden, sal de esa vista: toca el archivo, luego el botón de <b>compartir</b> y elige <b>«Abrir en Safari»</b>. También puedes guardarlo en la app <b>Archivos</b> y abrirlo desde ahí con Safari.</li>
+      <li><b>Usa Safari, no otro visor.</b> El registro, el inicio de sesión y los códigos solo funcionan con la página abierta en el navegador.</li>
+      <li><b>No cierres ni recargues la página</b> hasta terminar: tu usuario vive en esta pestaña. Primero crea tu usuario, luego envía tus datos por WhatsApp y después vuelve aquí para ver tu progreso.</li>
+      <li><b>Al escribir tu peso o tu estatura</b> puedes usar punto o coma (74.5 o 74,5): el portal acepta las dos formas.</li>
+      <li><b>Si el botón de WhatsApp no abre nada,</b> usa el botón «Copiar mensaje» y pégalo tú mismo en el chat de tu entrenador.</li>
+    </ol>
+  </details>
+
+  <nav class="tabs" role="tablist" aria-label="Secciones del portal">
+    <button class="tab active" id="tab-registro" data-view="registro" role="tab" aria-selected="true">Registrarme</button>
+    <button class="tab" id="tab-entrar" data-view="entrar" role="tab" aria-selected="false">Entrar</button>
+    <button class="tab" id="tab-progreso" data-view="progreso" role="tab" aria-selected="false">Mi progreso</button>
+  </nav>
+
+  <div class="card">
+
+    <!-- ============ REGISTRO ============ -->
+    <section class="view active" id="view-registro" role="tabpanel" aria-labelledby="tab-registro">
+      <div id="registro-form-wrap">
+        <h2>Crea tu usuario de cliente</h2>
+        <p class="sub">Este usuario es solo tuyo, no es de administrador. Con él entras después a ver tu progreso. Los datos biométricos (medidas completas y fotos) los agrega tu entrenador en tu evaluación.</p>
+        <div class="alert error" id="reg-alert"></div>
+        <form id="form-registro" novalidate>
+          <div class="divider" style="margin-top:0">Tu acceso</div>
+          <div class="grid">
+            <div class="field" data-f="usuario">
+              <label for="r-usuario">Usuario <span class="req">*</span></label>
+              <input id="r-usuario" name="usuario" autocomplete="username" placeholder="Ej.: maria.garcia" autocapitalize="none">
+              <span class="hint">Sin espacios. Lo usarás para entrar después.</span>
+              <span class="err-msg">Escribe un usuario de al menos 4 caracteres, sin espacios.</span>
+            </div>
+            <div class="field" data-f="clave">
+              <label for="r-clave">Contraseña <span class="req">*</span></label>
+              <input id="r-clave" name="clave" type="password" autocomplete="new-password" placeholder="Mínimo 6 caracteres">
+              <span class="hint">Guárdala bien: es la llave de tu portal.</span>
+              <span class="err-msg">La contraseña debe tener al menos 6 caracteres.</span>
+            </div>
+          </div>
+
+          <div class="divider">Tus datos personales</div>
+          <div class="grid">
+            <div class="field" data-f="nombre">
+              <label for="r-nombre">Nombre y apellidos <span class="req">*</span></label>
+              <input id="r-nombre" name="nombre" autocomplete="name" placeholder="Tu nombre completo">
+              <span class="err-msg">Escribe tu nombre completo.</span>
+            </div>
+            <div class="field" data-f="telefono">
+              <label for="r-telefono">Teléfono / WhatsApp <span class="req">*</span></label>
+              <input id="r-telefono" name="telefono" type="tel" autocomplete="tel" placeholder="Ej.: +53 5 123 4567">
+              <span class="err-msg">Escribe un teléfono válido (al menos 7 dígitos).</span>
+            </div>
+            <div class="field" data-f="edad">
+              <label for="r-edad">Edad <span class="req">*</span></label>
+              <input id="r-edad" name="edad" type="number" min="5" max="100" inputmode="numeric" placeholder="Ej.: 28">
+              <span class="err-msg">Escribe tu edad (entre 5 y 100).</span>
+            </div>
+            <div class="field" data-f="sexo">
+              <label id="lbl-sexo">Sexo <span class="req">*</span></label>
+              <input type="hidden" id="r-sexo" name="sexo" value="">
+              <div class="chips" role="group" aria-labelledby="lbl-sexo" data-chips="r-sexo">
+                <button type="button" class="chip" data-val="Femenino" aria-pressed="false">Femenino</button>
+                <button type="button" class="chip" data-val="Masculino" aria-pressed="false">Masculino</button>
+                <button type="button" class="chip" data-val="Otro / Prefiero no decirlo" aria-pressed="false">Otro / Prefiero no decirlo</button>
+              </div>
+              <span class="err-msg">Toca una opción.</span>
+            </div>
+            <div class="field" data-f="estatura">
+              <label for="r-estatura">Estatura (cm) <span class="req">*</span></label>
+              <input id="r-estatura" name="estatura" type="number" min="100" max="230" step="0.5" inputmode="decimal" placeholder="Ej.: 168">
+              <span class="err-msg">Escribe tu estatura en cm (100–230).</span>
+            </div>
+            <div class="field" data-f="peso">
+              <label for="r-peso">Peso inicial (kg) <span class="req">*</span></label>
+              <input id="r-peso" name="peso" type="number" min="25" max="350" step="0.1" inputmode="decimal" placeholder="Ej.: 74.5">
+              <span class="err-msg">Escribe tu peso actual en kg.</span>
+            </div>
+            <div class="field full">
+              <div class="imc-box" id="imc-box">Con tu estatura y tu peso calculamos tu <b>IMC</b> automáticamente. Complétalos arriba para verlo.</div>
+            </div>
+            <div class="field" data-f="pesoObjetivo">
+              <label for="r-peso-obj">Peso objetivo (kg)</label>
+              <input id="r-peso-obj" name="pesoObjetivo" type="number" min="25" max="350" step="0.1" inputmode="decimal" placeholder="Ej.: 65">
+              <span class="hint">El peso al que quieres llegar. Opcional.</span>
+            </div>
+            <div class="field" data-f="objetivo">
+              <label id="lbl-objetivo">Objetivo físico <span class="req">*</span></label>
+              <input type="hidden" id="r-objetivo" name="objetivo" value="">
+              <div class="chips" role="group" aria-labelledby="lbl-objetivo" data-chips="r-objetivo">
+                <button type="button" class="chip" data-val="Perder peso / bajar grasa" aria-pressed="false">Perder peso / bajar grasa</button>
+                <button type="button" class="chip" data-val="Ganar masa muscular" aria-pressed="false">Ganar masa muscular</button>
+                <button type="button" class="chip" data-val="Tonificar y definir" aria-pressed="false">Tonificar y definir</button>
+                <button type="button" class="chip" data-val="Mejorar rendimiento deportivo" aria-pressed="false">Mejorar rendimiento deportivo</button>
+                <button type="button" class="chip" data-val="Salud y condición general" aria-pressed="false">Salud y condición general</button>
+                <button type="button" class="chip" data-val="Otro" aria-pressed="false">Otro</button>
+              </div>
+              <span class="err-msg">Toca tu objetivo principal.</span>
+            </div>
+            <div class="field full" data-f="salud">
+              <label for="r-salud">Salud o lesiones</label>
+              <textarea id="r-salud" name="salud" placeholder="Ej.: Lesión de rodilla derecha, presión alta controlada, ninguna…"></textarea>
+              <span class="hint">Cuéntale a tu entrenador cualquier lesión, operación o condición que deba tener en cuenta.</span>
+            </div>
+            <div class="field full" data-f="observaciones">
+              <label for="r-observaciones">Observaciones</label>
+              <textarea id="r-observaciones" name="observaciones" placeholder="Horario en que puedes entrenar, experiencia previa, algo más que quieras decir…"></textarea>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-green" style="width:100%">Crear mi usuario y generar mi envío →</button>
+            <p class="legal">Al crear tu usuario se genera tu código de cliente y tu mensaje de WhatsApp. Nada se envía solo: tú decides cuándo tocar el botón de WhatsApp.</p>
+          </div>
+        </form>
+      </div>
+
+      <!-- ÉXITO -->
+      <div id="registro-ok" hidden>
+        <div class="success-head">
+          <div class="check">✓</div>
+          <h2>¡Usuario creado!</h2>
+          <p class="sub" style="margin-left:auto;margin-right:auto">Ya tienes tu cuenta de cliente. Ahora envía tus datos a tu entrenador por WhatsApp para que te active en BURRELL FITNESS.</p>
+        </div>
+        <div class="code-box">
+          <div class="lbl">Tu código de cliente</div>
+          <div class="code" id="ok-codigo">BF-000000</div>
+          <p>Guarda este código junto con tu usuario y contraseña. Tu entrenador lo usa para identificarte e importarte en su app.</p>
+        </div>
+        <div class="summary" id="ok-resumen"></div>
+        <div class="stack">
+          <a class="btn btn-wa" id="ok-wa" href="#" target="_blank" rel="noopener" style="width:100%">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.3.8-1.7 1.6-2.4 1.6-.6.1-1.4.2-4.7-1-4-1.6-6.5-5.6-6.7-5.9-.2-.3-1.6-2.1-1.6-4s.9-2.8 1.3-3.2c.4-.4.8-.5 1-.5h.8c.3 0 .6 0 .9.7l1.3 3.1c.1.3.1.6-.1.9l-.6.9-.6.7c.6 1.1 1.4 2.4 3 3.2l1-.9c.3-.3.6-.2.9-.1l3 1.4c.4.2.6.3.7.5 0 .1 0 .7-.3 1.1z"/></svg>
+            Enviar mis datos por WhatsApp
+          </a>
+          <div class="row-btns">
+            <button class="btn btn-dark" id="ok-copiar">Copiar mensaje</button>
+            <button class="btn btn-dark" id="ok-descargar">Descargar mi ficha</button>
+          </div>
+        </div>
+        <div id="ficha-ios" hidden style="margin-top:16px">
+          <div class="divider">Tu ficha</div>
+          <p style="color:var(--muted);font-size:14.5px;margin:0 0 10px">En iPhone no hace falta descargar nada: aquí tienes tu ficha completa. Cópiala y guárdala en tus Notas o envíasela a tu entrenador.</p>
+          <textarea class="import-code" id="ficha-ios-txt" readonly aria-label="Tu ficha de registro" style="min-height:170px"></textarea>
+          <div class="row-btns" style="margin-top:10px">
+            <button class="btn btn-ghost btn-sm" id="ficha-ios-copiar">Copiar mi ficha</button>
+          </div>
+        </div>
+        <div class="divider">Código de importación para tu entrenador</div>
+        <p style="color:var(--muted);font-size:14.5px;margin:0 0 10px">Este código ya va dentro del mensaje de WhatsApp. Si tu entrenador te lo pide aparte, cópialo y envíaselo: con él importa todos tus datos en su app sin escribirlos a mano.</p>
+        <textarea class="import-code" id="ok-import" readonly aria-label="Código de importación"></textarea>
+        <div class="row-btns" style="margin-top:10px">
+          <button class="btn btn-ghost btn-sm" id="ok-copiar-import">Copiar código de importación</button>
+          <button class="btn btn-ghost btn-sm" id="ok-ir-progreso">Ver mi progreso →</button>
+        </div>
+        <div class="notice">Tus medidas completas y tus fotos de antes y después las agrega tu entrenador en tu evaluación. Cuando tenga tu progreso listo, te enviará tu <b>código de progreso BF-PROG-</b>: ese código trae tus datos dentro. Pégalo en «Mi progreso» y verás tu peso, tus medidas, tu rutina y tu evolución en solo lectura. Tu ficha de BurrellFit también muestra un código personal largo de 48 caracteres («Enlace personal del cliente»): ese solo es tu llave de acceso, no trae tus datos.</div>
+      </div>
+    </section>
+
+    <!-- ============ ENTRAR ============ -->
+    <section class="view" id="view-entrar" role="tabpanel" aria-labelledby="tab-entrar">
+      <h2>Entrar a mi portal</h2>
+      <p class="sub">Entra con el usuario y la contraseña que creaste al registrarte. Si todavía no tienes usuario, ve a «Registrarme».</p>
+      <div class="alert error" id="login-alert"></div>
+      <form id="form-login" novalidate>
+        <div class="grid">
+          <div class="field">
+            <label for="l-usuario">Usuario</label>
+            <input id="l-usuario" autocomplete="username" autocapitalize="none" placeholder="Tu usuario">
+          </div>
+          <div class="field">
+            <label for="l-clave">Contraseña</label>
+            <input id="l-clave" type="password" autocomplete="current-password" placeholder="Tu contraseña">
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-green" style="width:100%">Entrar →</button>
+          <p class="legal">¿Olvidaste tu contraseña? Escríbele a tu entrenador por WhatsApp con tu código de cliente para que te ayude a recuperarla.</p>
+        </div>
+      </form>
+      <div class="divider">Ver mi progreso con mi código</div>
+      <p style="color:var(--muted);margin:0 0 12px">Pega el código que te envió tu entrenador. El que trae tus datos es tu <b style="color:var(--text)">código de progreso BF-PROG-</b>: es largo, empieza por BF-PROG- y con él ves tu peso, IMC, medidas, gráfica y rutina en solo lectura, sin pagos ni notas y sin poder editar nada. El <b style="color:var(--text)">código personal de 48 caracteres</b> («Enlace personal del cliente») también se acepta como llave de acceso, pero por sí solo no trae tus medidas: para ver tus resultados necesitas el BF-PROG-. Si te registraste en este portal, también sigue funcionando tu código de cliente BF-.</p>
+      <form id="form-codigo" novalidate>
+        <div class="grid">
+          <div class="field">
+            <label for="c-codigo">Código de progreso BF-PROG-, código personal o código BF-</label>
+            <input id="c-codigo" autocapitalize="none" spellcheck="false" autocomplete="off" placeholder="Pega aquí tu código completo, sin cortarlo">
+          </div>
+          <div class="field" style="justify-content:flex-end">
+            <button type="submit" class="btn btn-dark">Ver mi progreso</button>
+          </div>
+        </div>
+        <div class="alert error" id="codigo-alert" style="margin-top:14px"></div>
+        <div class="alert ok" id="codigo-ok" style="margin-top:14px"></div>
+      </form>
+    </section>
+
+    <!-- ============ MI PROGRESO ============ -->
+    <section class="view" id="view-progreso" role="tabpanel" aria-labelledby="tab-progreso">
+      <div id="prog-sin-sesion">
+        <h2>Mi progreso</h2>
+        <p class="sub">Primero crea tu usuario, entra con tu cuenta o entra con tu código desde «Entrar». Aquí verás tus datos, tu peso, tus medidas, tus rutinas y tu evolución.</p>
+        <div class="empty"><b>Aún no has entrado</b>Toca «Registrarme» si eres nueva, o «Entrar» si ya creaste tu usuario en este teléfono o si tu entrenador te dio tu código de progreso BF-PROG-.</div>
+        <div class="row-btns" style="margin-top:16px">
+          <button class="btn btn-green" data-goto="registro">Registrarme</button>
+          <button class="btn btn-ghost" data-goto="entrar">Entrar</button>
+        </div>
+      </div>
+
+      <div id="prog-con-sesion" hidden>
+        <div class="profile-head">
+          <div class="avatar" id="p-iniciales">–</div>
+          <div style="flex:1;min-width:200px">
+            <h2 id="p-nombre" style="font-size:30px">Cliente</h2>
+            <p style="margin:2px 0 0;color:var(--muted)" id="p-meta">—</p>
+          </div>
+          <button class="btn btn-dark btn-sm" id="p-salir">Cerrar sesión</button>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat"><div class="v" id="p-peso-ini">—</div><div class="k">Peso inicial</div></div>
+          <div class="stat"><div class="v" id="p-imc">—</div><div class="k">IMC inicial</div></div>
+          <div class="stat"><div class="v" id="p-peso-obj">—</div><div class="k">Peso objetivo</div></div>
+          <div class="stat"><div class="v" id="p-codigo" style="font-size:19px;padding-top:5px">—</div><div class="k">Mi código</div></div>
+        </div>
+
+        <div class="progress-track" id="p-meta-box">
+          <h3>Tu meta</h3>
+          <p style="margin:0 0 10px;color:var(--muted)" id="p-meta-txt">—</p>
+          <div class="bar"><i id="p-meta-bar" style="width:0%"></i></div>
+        </div>
+
+        <div class="summary" id="p-datos" style="margin:0 0 18px"></div>
+
+        <div class="notice" id="p-personal-banner" hidden style="margin:0 0 16px">Entraste con tu <b>código personal</b> en <b>solo lectura</b>: no ves pagos ni notas y no puedes editar nada. Ese código es solo tu llave; tus resultados (peso, IMC, medidas, gráfica y rutina) se cargan abajo con tu <b>código de progreso BF-PROG-</b>, que es el que trae tus datos.</div>
+
+        <div class="divider" style="margin-top:6px">Mi progreso y resultados</div>
+        <p style="color:var(--muted);margin:0 0 14px">Tu entrenador registra tus evaluaciones (peso, medidas y fotos) en su app. Aquí pega tu <b style="color:var(--text)">código de progreso BF-PROG-</b>: es el que te envía tu entrenador con tus datos dentro (peso, medidas, rutina y evolución). Tu código personal de 48 caracteres también se acepta como llave de acceso, pero ese solo no trae tus resultados.</p>
+        <div class="field">
+          <label for="prog-code">Mi código de progreso BF-PROG- (o mi código personal)</label>
+          <textarea id="prog-code" spellcheck="false" placeholder="Pega aquí tu código de progreso completo, empieza por BF-PROG-…" style="background:#121412;border:1.5px solid #333833;border-radius:10px;color:var(--text);padding:12px 13px;width:100%;min-height:84px;resize:vertical"></textarea>
+        </div>
+        <div class="alert error" id="prog-alert" style="margin-top:12px"></div>
+        <div class="alert ok" id="prog-ok" style="margin-top:12px"></div>
+        <button class="btn btn-green" id="prog-cargar" style="width:100%;margin-top:12px">Cargar mi progreso</button>
+
+        <div id="prog-resultado" style="margin-top:20px">
+          <div class="empty" id="prog-vacio"><b>Todavía no hay resultados cargados</b>Cuando tu entrenador te pase tu código de progreso BF-PROG-, pégalo arriba y aquí aparecerán tu peso actual, tus medidas, tu rutina y tu gráfica de evolución.</div>
+          <div id="prog-datos" hidden>
+            <div class="stat-grid" style="grid-template-columns:repeat(3,1fr)" id="prog-stats"></div>
+            <h3 class="cond" style="font-size:21px;margin:20px 0 8px">Evolución de peso</h3>
+            <div id="prog-chart" style="background:#121412;border:1px solid var(--line);border-radius:12px;padding:14px"></div>
+            <h3 class="cond" style="font-size:21px;margin:22px 0 8px">Mis medidas</h3>
+            <div style="overflow-x:auto"><table id="prog-medidas"></table></div>
+            <h3 class="cond" style="font-size:21px;margin:22px 0 8px">Mi rutina actual</h3>
+            <div id="prog-rutina"></div>
+            <div id="prog-nota"></div>
+          </div>
+        </div>
+
+        <div class="notice">Recuerda: las fotos de antes y después y las medidas completas las guarda tu entrenador en tu ficha privada de BURRELL FITNESS. Si algo de tus datos personales cambió (teléfono, salud, lesiones), avísale por WhatsApp.</div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="slogan">Transforma tu cuerpo, transforma tu vida</div>
+    <p>BURRELL FITNESS · Portal del Cliente — Este portal es solo para clientes. No es la app de administración del entrenador.</p>
+    <p>Versión del portal: 23 de noviembre de 2026 · Si tu copia no muestra esta fecha arriba, pídele a tu entrenador el archivo nuevo.</p>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+"use strict";
+var cuentas = []; // usuarios creados en esta visita (en memoria)
+var sesion = null; // cuenta activa
+var ultimoRegistro = null;
+var codigoPersonal = null; // código largo (48 caracteres) del «Enlace personal del cliente» de BurrellFit
+
+function $(id){return document.getElementById(id);}
+/* La página SÍ está corriendo en un navegador: se oculta el aviso de vista previa. */
+$("aviso-js").hidden=true;
+/* iPhone/iPad: la ayuda se abre sola para que la clienta la vea sin buscarla. */
+var esIOS=/iPhone|iPad|iPod/.test(navigator.userAgent||"")||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+if(esIOS){ $("ios-help").open=true; }
+/* Números con coma o punto: el teclado en español del iPhone escribe 74,5. */
+function parseNum(v){ if(v==null) return NaN; return parseFloat(String(v).replace(/\s/g,"").replace(",",".")); }
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(function(){t.classList.remove("show");},2600);}
+function showView(name){
+  var views=["registro","entrar","progreso"];
+  views.forEach(function(v){
+    $("view-"+v).classList.toggle("active", v===name);
+    var tab=$("tab-"+v); tab.classList.toggle("active", v===name); tab.setAttribute("aria-selected", v===name?"true":"false");
+  });
+  window.scrollTo({top: document.querySelector(".tabs").offsetTop - 10, behavior:"smooth"});
+}
+document.querySelectorAll(".tab").forEach(function(t){ t.addEventListener("click",function(){ showView(t.getAttribute("data-view")); }); });
+document.querySelectorAll("[data-goto]").forEach(function(b){ b.addEventListener("click",function(){ showView(b.getAttribute("data-goto")); }); });
+
+/* ---------- IMC en vivo ---------- */
+function calcIMC(peso, estCm){ if(!peso||!estCm) return null; var m=estCm/100; return peso/(m*m); }
+function catIMC(imc){ if(imc<18.5) return "bajo peso"; if(imc<25) return "peso saludable"; if(imc<30) return "sobrepeso"; return "obesidad"; }
+function updateIMC(){
+  var p=parseNum($("r-peso").value), e=parseNum($("r-estatura").value), box=$("imc-box"), imc=calcIMC(p,e);
+  if(imc){ box.innerHTML="Tu IMC inicial es <b>"+imc.toFixed(1)+"</b> ("+catIMC(imc)+"). Tu entrenador lo confirmará en tu primera evaluación junto con tus medidas."; }
+  else{ box.innerHTML="Con tu estatura y tu peso calculamos tu <b>IMC</b> automáticamente. Complétalos arriba para verlo."; }
+}
+$("r-peso").addEventListener("input",updateIMC);
+$("r-estatura").addEventListener("input",updateIMC);
+
+/* ---------- Utilidades de código ---------- */
+function genCodigo(){
+  var chars="ABCDEFGHJKMNPQRSTUVWXYZ23456789", s="";
+  for(var i=0;i<6;i++){ s+=chars.charAt(Math.floor(Math.random()*chars.length)); }
+  return "BF-"+new Date().getFullYear()+"-"+s;
+}
+function encodeObj(obj){ return btoa(unescape(encodeURIComponent(JSON.stringify(obj)))); }
+function decodeB64(str){
+  try{ return JSON.parse(decodeURIComponent(escape(atob(str.replace(/\s+/g,""))))); }catch(e){ return null; }
+}
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+function iniciales(nombre){ return nombre.trim().split(/\s+/).slice(0,2).map(function(w){return w.charAt(0).toUpperCase();}).join("")||"B"; }
+
+function mensajeWhatsApp(c){
+  var lines=[
+    "🏋️ *NUEVO CLIENTE — BURRELL FITNESS*",
+    "Me registré en el Portal del Cliente. Estos son mis datos:",
+    "",
+    "• *Código de cliente:* "+c.codigo,
+    "• *Nombre:* "+c.nombre,
+    "• *Teléfono:* "+c.telefono,
+    "• *Edad:* "+c.edad+" años",
+    "• *Sexo:* "+c.sexo,
+    "• *Estatura:* "+c.estatura+" cm",
+    "• *Peso inicial:* "+c.peso+" kg"+(c.imc? " (IMC "+c.imc+")":""),
+    "• *Peso objetivo:* "+(c.pesoObjetivo? c.pesoObjetivo+" kg":"—"),
+    "• *Objetivo:* "+c.objetivo,
+    "• *Salud / lesiones:* "+(c.salud||"Ninguna indicada"),
+    "• *Observaciones:* "+(c.observaciones||"—"),
+    "",
+    "Código de importación para tu app:",
+    c.importCode,
+    "",
+    "Quedo atento/a a mi primera evaluación. ¡Gracias!"
+  ];
+  return lines.join("\n");
+}
+
+/* ---------- OPCIONES TÁCTILES (Sexo / Objetivo) ---------- */
+document.querySelectorAll("[data-chips]").forEach(function(grupo){
+  var input=$(grupo.getAttribute("data-chips"));
+  grupo.querySelectorAll(".chip").forEach(function(chip){
+    chip.addEventListener("click",function(){
+      grupo.querySelectorAll(".chip").forEach(function(c){ c.setAttribute("aria-pressed","false"); });
+      chip.setAttribute("aria-pressed","true");
+      input.value=chip.getAttribute("data-val");
+      var f=chip.closest(".field"); if(f) f.classList.remove("err");
+    });
+  });
+});
+
+/* ---------- REGISTRO ---------- */
+function setErr(fieldName, bad){ var f=document.querySelector('.field[data-f="'+fieldName+'"]'); if(f) f.classList.toggle("err", !!bad); return !bad; }
+$("form-registro").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  var v=function(id){ return $(id).value.trim(); };
+  var datos={
+    usuario: v("r-usuario"), clave: $("r-clave").value, nombre: v("r-nombre"), telefono: v("r-telefono"),
+    edad: parseInt(v("r-edad"),10), sexo: v("r-sexo"), estatura: parseNum(v("r-estatura")), peso: parseNum(v("r-peso")),
+    pesoObjetivo: v("r-peso-obj")? parseNum(v("r-peso-obj")): null, objetivo: v("r-objetivo"),
+    salud: v("r-salud"), observaciones: v("r-observaciones")
+  };
+  var telDigitos = datos.telefono.replace(/\D/g,"");
+  var ok=true;
+  ok = setErr("usuario", !(datos.usuario.length>=4 && !/\s/.test(datos.usuario))) && ok;
+  ok = setErr("clave", !(datos.clave.length>=6)) && ok;
+  ok = setErr("nombre", !(datos.nombre.length>=3)) && ok;
+  ok = setErr("telefono", !(telDigitos.length>=7)) && ok;
+  ok = setErr("edad", !(datos.edad>=5 && datos.edad<=100)) && ok;
+  ok = setErr("sexo", !datos.sexo) && ok;
+  ok = setErr("estatura", !(datos.estatura>=100 && datos.estatura<=230)) && ok;
+  ok = setErr("peso", !(datos.peso>=25 && datos.peso<=350)) && ok;
+  ok = setErr("objetivo", !datos.objetivo) && ok;
+  var alert=$("reg-alert");
+  if(!ok){ alert.textContent="Revisa los campos marcados en rojo y vuelve a intentarlo."; alert.classList.add("show"); window.scrollTo({top:0,behavior:"smooth"}); return; }
+  if(cuentas.some(function(c){return c.usuario.toLowerCase()===datos.usuario.toLowerCase();})){
+    alert.textContent="Ese usuario ya fue creado en esta visita. Prueba con otro usuario o entra desde «Entrar»."; alert.classList.add("show"); return;
+  }
+  alert.classList.remove("show");
+  var imc=calcIMC(datos.peso, datos.estatura);
+  datos.imc = imc? imc.toFixed(1): null;
+  datos.codigo = genCodigo();
+  datos.fecha = new Date().toISOString().slice(0,10);
+  datos.importCode = "BF-CLIENTE-"+encodeObj({tipo:"cliente-portal", version:1, codigo:datos.codigo, nombre:datos.nombre, telefono:datos.telefono, edad:datos.edad, sexo:datos.sexo, estatura:datos.estatura, pesoInicial:datos.peso, pesoObjetivo:datos.pesoObjetivo, objetivo:datos.objetivo, salud:datos.salud, observaciones:datos.observaciones, imc:datos.imc, fechaRegistro:datos.fecha, usuarioPortal:datos.usuario});
+  cuentas.push(datos); sesion=datos; ultimoRegistro=datos;
+  renderExito(datos); renderPerfil();
+  $("registro-form-wrap").hidden=true; $("registro-ok").hidden=false;
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+
+function renderExito(c){
+  $("ok-codigo").textContent=c.codigo;
+  var rows=[
+    ["Nombre",c.nombre],["Usuario",c.usuario],["Teléfono",c.telefono],
+    ["Edad / Sexo",c.edad+" años · "+c.sexo],["Estatura",c.estatura+" cm"],
+    ["Peso inicial",c.peso+" kg"+(c.imc?" · IMC "+c.imc:"")],
+    ["Peso objetivo",c.pesoObjetivo? c.pesoObjetivo+" kg":"—"],
+    ["Objetivo",c.objetivo],["Salud / lesiones",c.salud||"Ninguna indicada"],
+    ["Observaciones",c.observaciones||"—"]
+  ];
+  $("ok-resumen").innerHTML="<dl>"+rows.map(function(r){return '<div class="row"><dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd></div>';}).join("")+"</dl>";
+  $("ok-import").value=c.importCode;
+  $("ok-wa").href="https://wa.me/?text="+encodeURIComponent(mensajeWhatsApp(c));
+}
+$("ok-copiar").addEventListener("click",function(){ copiar(mensajeWhatsApp(ultimoRegistro),"Mensaje copiado. Pégalo en WhatsApp a tu entrenador."); });
+$("ok-copiar-import").addEventListener("click",function(){ copiar(ultimoRegistro.importCode,"Código de importación copiado."); });
+$("ok-ir-progreso").addEventListener("click",function(){ showView("progreso"); });
+$("ok-descargar").addEventListener("click",function(){
+  var c=ultimoRegistro; if(!c) return;
+  var txt="BURRELL FITNESS — Ficha de registro del cliente\n"+"=".repeat(46)+"\n\n"+mensajeWhatsApp(c).replace(/\*/g,"")+"\n";
+  if(esIOS){
+    /* En iPhone la descarga abre una vista previa y saca a la clienta de su sesión:
+       se le muestra la ficha aquí mismo, lista para copiar. */
+    $("ficha-ios-txt").value=txt; $("ficha-ios").hidden=false;
+    $("ficha-ios").scrollIntoView({behavior:"smooth",block:"start"});
+    toast("Tu ficha está abajo, lista para copiar.");
+    return;
+  }
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([txt],{type:"text/plain;charset=utf-8"}));
+  a.download="burrell-fitness-"+c.codigo+".txt"; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); },4000);
+  toast("Ficha descargada.");
+});
+$("ficha-ios-copiar").addEventListener("click",function(){ copiar($("ficha-ios-txt").value,"Ficha copiada. Guárdala en tus Notas."); });
+function copiar(texto, okMsg){
+  function done(){ toast(okMsg); }
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(texto).then(done,function(){ fallback(); }); } else { fallback(); }
+  function fallback(){
+    /* Safari en iPhone solo copia si el texto está visible y seleccionado durante el toque. */
+    var ta=document.createElement("textarea");
+    ta.value=texto; ta.setAttribute("readonly","");
+    ta.style.cssText="position:fixed;top:8px;left:8px;width:calc(100vw - 16px);height:120px;opacity:.01;z-index:99";
+    document.body.appendChild(ta);
+    ta.focus(); ta.select();
+    try{ ta.setSelectionRange(0,texto.length); }catch(e){}
+    var okCopy=false;
+    try{ okCopy=document.execCommand("copy"); }catch(e){}
+    ta.remove();
+    if(okCopy){ done(); } else { toast("No se pudo copiar. Mantén presionado el texto para copiarlo."); }
+  }
+}
+
+/* ---------- ENTRAR ---------- */
+$("form-login").addEventListener("submit",function(ev){
+  ev.preventDefault();
+  var u=$("l-usuario").value.trim().toLowerCase(), cl=$("l-clave").value, al=$("login-alert");
+  var c=cuentas.find(function(x){return x.usuario.toLowerCase()===u && x.clave===cl;});
+  if(!c){ al.textContent="Usuario o contraseña incorrectos, o tu usuario fue creado en otra visita/dispositivo. Si acabas de registrarte, usa el mismo teléfono y no recargues la página; si no, entra con tu código de cliente o vuelve a registrarte."; al.classList.add("show"); return; }
+  al.classList.remove("show"); sesion=c; renderPerfil(); showView("progreso"); toast("Bienvenido/a, "+c.nombre.split(" ")[0]+".");
+});
+/* ---------- CÓDIGO PERSONAL (48 caracteres, «Enlace personal del cliente») ---------- */
+/* BurrellFit ya no entrega códigos BF-PROG-: en la ficha del cliente muestra
+   un código personal largo de 48 caracteres hexadecimales. Se acepta tal cual,
+   sin prefijo BF-, pegado solo o dentro del mensaje completo de WhatsApp. */
+function extraerCodigoPersonal(texto){
+  if(!texto) return null;
+  var limpio=String(texto).replace(/\s+/g,"");
+  var m=limpio.match(/[0-9a-fA-F]{48}/);
+  return m? m[0].toLowerCase(): null;
+}
+function entrarConCodigoPersonal(codigo){
+  codigoPersonal=codigo;
+  if(!sesion){
+    if(cuentas.length===1){ sesion=cuentas[0]; }
+    else{
+      sesion={personal:true, nombre:"Cliente de BURRELL FITNESS", usuario:"—", objetivo:"Ver mi progreso", fecha:"—",
+        peso:null, imc:null, pesoObjetivo:null, codigo:codigo, telefono:"—", edad:null, sexo:"", estatura:null, salud:"", observaciones:""};
+    }
+  }
+  renderPerfil(); showView("progreso");
+}
+$("form-codigo").addEventListener("submit",function(ev){
+  ev.preventDefault();
+  var raw=$("c-codigo").value, al=$("codigo-alert"), okBox=$("codigo-ok");
+  al.classList.remove("show"); okBox.classList.remove("show");
+  var personal=extraerCodigoPersonal(raw);
+  if(personal){ entrarConCodigoPersonal(personal); toast("Código personal aceptado. Vista de solo lectura."); return; }
+  var cod=raw.trim().toUpperCase();
+  if(/^BF-/.test(cod)){
+    var c=cuentas.find(function(x){return x.codigo===cod;});
+    if(c){ sesion=c; renderPerfil(); showView("progreso"); toast("Ficha encontrada. Bienvenido/a."); return; }
+    al.textContent="Ese código BF- no corresponde a un registro creado en esta visita. Si es tu código de progreso, debe empezar por BF-PROG- y pegarse completo, sin cortarlo. Si tu entrenador te dio un código largo de 48 caracteres, pégalo completo: ese es tu código personal y no lleva BF- al principio."; al.classList.add("show"); return;
+  }
+  al.textContent="Ese código no está completo. Pega el código entero, sin cortarlo: tu código de progreso empieza por BF-PROG-, y tu código personal tiene 48 caracteres (letras y números) sin BF- al principio."; al.classList.add("show");
+});
+$("p-salir").addEventListener("click",function(){ sesion=null; codigoPersonal=null; renderPerfil(); showView("entrar"); toast("Sesión cerrada."); });
+
+/* ---------- PERFIL / PROGRESO ---------- */
+function renderPerfil(){
+  var hay=!!sesion;
+  $("prog-sin-sesion").hidden=hay; $("prog-con-sesion").hidden=!hay;
+  if(!hay) return;
+  var c=sesion;
+  $("p-iniciales").textContent=iniciales(c.nombre);
+  $("p-nombre").textContent=c.nombre;
+  $("p-meta").textContent=c.personal? "Vista de solo lectura con tu código personal" : c.objetivo+" · Usuario: "+c.usuario+" · Registrado: "+c.fecha;
+  $("p-personal-banner").hidden=!codigoPersonal;
+  $("p-peso-ini").innerHTML=c.peso? c.peso+" <small>kg</small>":"—";
+  $("p-imc").textContent=c.imc||"—";
+  $("p-peso-obj").innerHTML=c.pesoObjetivo? c.pesoObjetivo+" <small>kg</small>":"—";
+  $("p-codigo").textContent=codigoPersonal? codigoPersonal.slice(0,8)+"…"+codigoPersonal.slice(-4) : c.codigo;
+  $("p-codigo").title=codigoPersonal||c.codigo||"";
+  var metaTxt, pct=0;
+  if(c.personal){
+    metaTxt="Entraste con tu código personal de 48 caracteres, tu llave de acceso en solo lectura. Abajo pega tu código de progreso BF-PROG- para cargar tus resultados: tu peso, tus medidas, tu rutina y tu evolución.";
+  } else if(c.pesoObjetivo){
+    var total=Math.abs(c.peso-c.pesoObjetivo);
+    metaTxt="De "+c.peso+" kg a "+c.pesoObjetivo+" kg ("+(c.pesoObjetivo<c.peso?"bajar ":"subir ")+total.toFixed(1)+" kg). Tu avance real se actualiza cuando cargues tu código de progreso.";
+  } else { metaTxt="Aún no definiste un peso objetivo. Díselo a tu entrenador en tu primera evaluación y lo verás reflejado aquí."; }
+  $("p-meta-txt").textContent=metaTxt; $("p-meta-bar").style.width=pct+"%";
+  var rows=[];
+  if(codigoPersonal) rows.push(["Código personal",codigoPersonal]);
+  if(!c.personal){
+    rows.push(["Teléfono",c.telefono],["Edad / Sexo",c.edad+" años · "+c.sexo],["Estatura",c.estatura+" cm"],["Salud / lesiones",c.salud||"Ninguna indicada"],["Observaciones",c.observaciones||"—"]);
+  }
+  $("p-datos").innerHTML=rows.length? "<dl>"+rows.map(function(r){return '<div class="row"><dt>'+esc(r[0])+'</dt><dd style="word-break:break-all">'+esc(r[1])+'</dd></div>';}).join("")+"</dl>" : "";
+}
+
+/* ---------- CÓDIGO DE PROGRESO ---------- */
+$("prog-cargar").addEventListener("click",function(){
+  var raw=$("prog-code").value.trim(), al=$("prog-alert"), okBox=$("prog-ok");
+  al.classList.remove("show"); okBox.classList.remove("show");
+  if(!raw){ al.textContent="Pega primero tu código personal (48 caracteres) o tu código de progreso."; al.classList.add("show"); return; }
+  /* Código personal largo de BurrellFit (48 caracteres, sin BF-): se acepta tal cual. */
+  if(!/BF-PROG-/i.test(raw)){
+    var personal=extraerCodigoPersonal(raw);
+    if(personal){
+      codigoPersonal=personal; renderPerfil();
+      okBox.textContent="Código personal aceptado: "+personal.slice(0,8)+"…"+personal.slice(-4)+". Es tu llave de acceso en solo lectura (sin pagos ni notas y sin poder editar nada), pero por sí solo no trae tus datos. Para ver tu peso, tus medidas, tu rutina y tu gráfica, pega aquí mismo tu código de progreso BF-PROG-, el que te envía tu entrenador con tus resultados.";
+      okBox.classList.add("show");
+      toast("Código personal aceptado.");
+      return;
+    }
+  }
+  var data=null;
+  var m=raw.match(/BF-PROG-([A-Za-z0-9+/=]+)/);
+  if(m){ data=decodeB64(m[1]); }
+  if(!data && raw.charAt(0)==="{"){ try{ data=JSON.parse(raw); }catch(e){} }
+  if(!data){ al.textContent="Ese código no se pudo leer. Revisa que lo pegaste completo y sin cortarlo: tu código de progreso empieza por BF-PROG-. Si lo que pegaste es tu código personal de 48 caracteres, recuerda que ese solo es tu llave de acceso y no trae tus datos: pide a tu entrenador tu código BF-PROG-."; al.classList.add("show"); return; }
+  renderProgreso(data);
+  toast("Progreso cargado.");
+});
+function renderProgreso(d){
+  $("prog-vacio").hidden=true; $("prog-datos").hidden=false;
+  var stats=[];
+  if(d.pesoActual!=null) stats.push([esc(d.pesoActual)+" <small>kg</small>","Peso actual"]);
+  if(d.imc!=null) stats.push([esc(d.imc),"IMC actual"]);
+  if(d.grasa!=null) stats.push([esc(d.grasa)+" <small>%</small>","% grasa"]);
+  if(d.fecha) stats.push([esc(d.fecha),"Última evaluación"]);
+  $("prog-stats").innerHTML=stats.map(function(s){return '<div class="stat"><div class="v">'+s[0]+'</div><div class="k">'+s[1]+"</div></div>";}).join("");
+  /* Gráfica SVG de evolución de peso */
+  var hist=Array.isArray(d.historial)? d.historial.filter(function(h){return h && h.peso!=null;}):[];
+  var chart=$("prog-chart");
+  if(hist.length>=2){
+    var W=640,H=210,pl=44,pr=14,pt=16,pb=30;
+    var pesos=hist.map(function(h){return parseFloat(h.peso);});
+    var min=Math.min.apply(null,pesos), max=Math.max.apply(null,pesos);
+    if(min===max){min-=1;max+=1;} var pad=(max-min)*0.2; min-=pad; max+=pad;
+    var x=function(i){return pl+(W-pl-pr)*(hist.length===1?0.5:i/(hist.length-1));};
+    var y=function(p){return pt+(H-pt-pb)*(1-(p-min)/(max-min));};
+    var pts=hist.map(function(h,i){return x(i).toFixed(1)+","+y(parseFloat(h.peso)).toFixed(1);}).join(" ");
+    var grid="", labels="";
+    for(var g=0;g<=3;g++){ var val=min+(max-min)*g/3, yy=y(val); grid+='<line x1="'+pl+'" y1="'+yy+'" x2="'+(W-pr)+'" y2="'+yy+'" stroke="#2a2e2a" stroke-width="1"/><text x="'+(pl-6)+'" y="'+(yy+4)+'" fill="#8a9085" font-size="11" text-anchor="end">'+val.toFixed(1)+"</text>"; }
+    hist.forEach(function(h,i){ labels+='<circle cx="'+x(i)+'" cy="'+y(parseFloat(h.peso))+'" r="4.5" fill="#b8f135"/><text x="'+x(i)+'" y="'+(y(parseFloat(h.peso))-10)+'" fill="#f2f3ef" font-size="12" font-weight="700" text-anchor="middle">'+esc(h.peso)+'</text><text x="'+x(i)+'" y="'+(H-8)+'" fill="#8a9085" font-size="11" text-anchor="middle">'+esc(h.fecha||"")+"</text>"; });
+    chart.innerHTML='<svg viewBox="0 0 '+W+" "+H+'" width="100%" role="img" aria-label="Gráfica de evolución de peso"><polyline points="'+pts+'" fill="none" stroke="#b8f135" stroke-width="3" stroke-linejoin="round"/>'+grid+labels+"</svg>";
+  } else if(hist.length===1){
+    chart.innerHTML='<p style="margin:0;color:var(--muted)">Tu primer registro de peso es <b style="color:var(--text)">'+esc(hist[0].peso)+' kg</b> ('+esc(hist[0].fecha||"") +'). La gráfica de evolución aparecerá cuando tu entrenador registre tu segunda evaluación.</p>';
+  } else {
+    chart.innerHTML='<p style="margin:0;color:var(--muted)">Tu entrenador aún no incluyó registros de peso en este código.</p>';
+  }
+  /* Medidas */
+  var med=d.medidas||{};
+  var nombres={cintura:"Cintura",cadera:"Cadera",pecho:"Pecho",brazo:"Brazo",muslo:"Muslo / Pierna",cuello:"Cuello",pantorrilla:"Pantorrilla",estatura:"Estatura"};
+  var filas=Object.keys(med).map(function(k){
+    var val=med[k]; var txt=(val && typeof val==="object")? (val.ahora!=null? esc(val.ahora)+" cm":"—")+" <span style='color:var(--faint)'>· antes: "+(val.antes!=null? esc(val.antes)+" cm":"—")+"</span>" : esc(val)+(isNaN(parseFloat(val))?"":" cm");
+    return "<tr><td>"+esc(nombres[k]||k)+"</td><td style='text-align:right;font-weight:600'>"+txt+"</td></tr>";
+  }).join("");
+  $("prog-medidas").innerHTML=filas? "<tr><th>Medida</th><th style='text-align:right'>Valor</th></tr>"+filas : '<tr><td style="color:var(--muted)">Tu entrenador aún no incluyó medidas en este código.</td></tr>';
+  /* Rutina */
+  var rut=Array.isArray(d.rutina)? d.rutina:[];
+  $("prog-rutina").innerHTML= rut.length? rut.map(function(dia){
+    var ex=(dia.ejercicios||[]).map(function(e){ return "<li>"+esc(typeof e==="string"? e : (e.nombre||"")+(e.series? " — "+e.series+" × "+(e.repeticiones||""):""))+"</li>"; }).join("");
+    return '<div class="routine-day"><b>'+esc(dia.dia||"Día")+"</b> · "+esc(dia.enfoque||"")+(ex? "<ul style='margin:8px 0 0;padding-left:20px;color:#d6d9d1'>"+ex+"</ul>":"")+"</div>";
+  }).join("") : '<div class="empty"><b>Sin rutina cargada todavía</b>Tu entrenador te asignará tu rutina y la verás aquí con tu próximo código de progreso.</div>';
+  $("prog-nota").innerHTML= d.notaEntrenador? '<div class="notice"><b>Nota de tu entrenador:</b> '+esc(d.notaEntrenador)+"</div>":"";
+}
+renderPerfil();
+})();
+</script>
+</body>
+</html>

@@ -164,6 +164,18 @@ footer{margin-top:34px;text-align:center;color:var(--faint);font-size:13.5px}
 footer .slogan{color:var(--gold);font-family:"Barlow Condensed";letter-spacing:.16em;text-transform:uppercase;font-size:15px}
 .toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(140px);visibility:hidden;background:var(--green);color:var(--green-ink);font-weight:700;padding:13px 20px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.5);transition:transform .25s,visibility .25s;z-index:50;max-width:92vw;text-align:center;pointer-events:none}
 .toast.show{transform:translateX(-50%) translateY(0);visibility:visible}
+
+/* COMPLETAR MIS DATOS */
+fieldset.field{border:0;padding:0;margin:0;min-width:0}
+.field legend{font-weight:600;font-size:14.5px;margin-bottom:6px;padding:0}
+.goal-options{display:grid;gap:10px}
+.goal-card{display:flex;gap:12px;align-items:flex-start;background:#121412;border:1.5px solid #333833;border-radius:10px;padding:14px;cursor:pointer;min-height:48px}
+.goal-card input{width:22px;height:22px;margin-top:2px;accent-color:var(--green);flex:none}
+.goal-card b{display:block;font-size:16.5px}
+.goal-card span{color:var(--muted);font-size:14.5px}
+.goal-card:has(input:checked){border-color:var(--green);background:#17240a}
+.field.err .goal-card{border-color:var(--red)}
+.field.err .goal-card:has(input:checked){border-color:var(--green)}
 @media (max-width:720px){
   .steps{grid-template-columns:1fr}
   .grid{grid-template-columns:1fr}
@@ -193,8 +205,9 @@ footer .slogan{color:var(--gold);font-family:"Barlow Condensed";letter-spacing:.
     <div class="hero-cta">
       <button class="btn btn-green" data-goto="registro">Crear mi usuario →</button>
       <button class="btn btn-ghost" data-goto="entrar">Ya soy cliente, entrar</button>
+      <button class="btn btn-ghost" data-goto="datos">Completar mis datos</button>
     </div>
-    <p style="margin:16px 0 0;font-size:13.5px;color:var(--gold);font-weight:600;letter-spacing:.06em">✓ VERSIÓN ACTUALIZADA · 23 DE NOVIEMBRE DE 2026 — YA ACEPTA TU CÓDIGO BF-PROG- Y TU CÓDIGO PERSONAL, TAMBIÉN EN IPHONE</p>
+    <p style="margin:16px 0 0;font-size:13.5px;color:var(--gold);font-weight:600;letter-spacing:.06em">✓ VERSIÓN ACTUALIZADA · 17 DE DICIEMBRE DE 2026 — YA PUEDES COMPLETAR TUS DATOS PARA TU ENTRENADOR Y VER TU PROGRESO CON TU CÓDIGO BF-PROG-</p>
   </div>
 </header>
 
@@ -221,6 +234,7 @@ footer .slogan{color:var(--gold);font-family:"Barlow Condensed";letter-spacing:.
     <button class="tab active" id="tab-registro" data-view="registro" role="tab" aria-selected="true">Registrarme</button>
     <button class="tab" id="tab-entrar" data-view="entrar" role="tab" aria-selected="false">Entrar</button>
     <button class="tab" id="tab-progreso" data-view="progreso" role="tab" aria-selected="false">Mi progreso</button>
+    <button class="tab" id="tab-datos" data-view="datos" role="tab" aria-selected="false">Completar mis datos</button>
   </nav>
 
   <div class="card">
@@ -470,12 +484,139 @@ footer .slogan{color:var(--gold);font-family:"Barlow Condensed";letter-spacing:.
         <div class="notice">Recuerda: las fotos de antes y después y las medidas completas las guarda tu entrenador en tu ficha privada de BURRELL FITNESS. Si algo de tus datos personales cambió (teléfono, salud, lesiones), avísale por WhatsApp.</div>
       </div>
     </section>
+
+    <!-- ============ COMPLETAR MIS DATOS ============ -->
+    <section class="view" id="view-datos" role="tabpanel" aria-labelledby="tab-datos">
+      <div id="datos-form-wrap">
+        <h2>Completar mis datos</h2>
+        <p class="sub">Llena tus datos personales y envíaselos directo a tu entrenador. Sirve si eres cliente nuevo o si ya entrenas con él y quieres actualizar tu información. Tus medidas y tus fotos las sigue registrando tu entrenador en tu evaluación.</p>
+        <div class="alert error" id="datos-enlace-alert" role="alert" hidden>Este enlace está incompleto: falta el código de envío de tu entrenador. Pídele que te envíe de nuevo el enlace completo para completar tus datos. Sin ese enlace, este formulario no se puede enviar.</div>
+        <div class="alert error" id="datos-alert" role="alert"></div>
+        <form id="form-datos" novalidate>
+          <div class="grid">
+            <div class="field" data-f="datos-nombre">
+              <label for="d-nombre">Nombre y apellidos <span class="req">*</span></label>
+              <input id="d-nombre" name="nombre" autocomplete="name" maxlength="120" placeholder="Tu nombre completo">
+              <span class="err-msg">Escribe tu nombre y apellidos.</span>
+            </div>
+            <div class="field" data-f="datos-telefono">
+              <label for="d-telefono">Teléfono / WhatsApp <span class="req">*</span></label>
+              <input id="d-telefono" name="telefono" type="tel" autocomplete="tel" maxlength="30" placeholder="Ej.: +53 5 123 4567">
+              <span class="err-msg">Escribe un teléfono válido (al menos 7 dígitos).</span>
+            </div>
+            <div class="field" data-f="datos-nacimiento">
+              <label for="d-nacimiento">Fecha de nacimiento <span class="req">*</span></label>
+              <input id="d-nacimiento" name="fechaNacimiento" type="date" autocomplete="bday" min="1920-01-01">
+              <span class="hint" id="d-edad" aria-live="polite">Con tu fecha de nacimiento tu entrenador sabe tu edad exacta.</span>
+              <span class="err-msg">Escribe tu fecha de nacimiento válida (no puede ser una fecha futura).</span>
+            </div>
+            <div class="field" data-f="datos-sexo">
+              <label for="d-sexo">Sexo <span class="req">*</span></label>
+              <select id="d-sexo" name="sexo" autocomplete="sex">
+                <option value="">Toca para elegir…</option>
+                <option value="Femenino">Femenino</option>
+                <option value="Masculino">Masculino</option>
+                <option value="Otro">Otro</option>
+              </select>
+              <span class="err-msg">Elige una opción.</span>
+            </div>
+          </div>
+
+          <div class="divider">Tu objetivo</div>
+          <fieldset class="field full" data-f="datos-objetivo" style="margin-bottom:14px">
+            <legend>¿Qué quieres lograr? <span class="req">*</span></legend>
+            <div class="goal-options">
+              <label class="goal-card" for="d-obj-masa">
+                <input type="radio" id="d-obj-masa" name="objetivo" value="Ganar masa muscular">
+                <span><b>Ganar masa muscular</b><span>Aumentar músculo y fuerza, subiendo de peso de forma controlada.</span></span>
+              </label>
+              <label class="goal-card" for="d-obj-grasa">
+                <input type="radio" id="d-obj-grasa" name="objetivo" value="Quemar grasa">
+                <span><b>Quemar grasa</b><span>Bajar grasa y medidas cuidando el músculo que ya tienes.</span></span>
+              </label>
+              <label class="goal-card" for="d-obj-tonificar">
+                <input type="radio" id="d-obj-tonificar" name="objetivo" value="Tonificar">
+                <span><b>Tonificar</b><span>Definir y dar firmeza a tu cuerpo, manteniendo un peso parecido.</span></span>
+              </label>
+            </div>
+            <span class="err-msg">Toca tu objetivo principal.</span>
+          </fieldset>
+
+          <div class="grid">
+            <div class="field" data-f="datos-estatura">
+              <label for="d-estatura">Estatura (cm) <span class="req">*</span></label>
+              <input id="d-estatura" name="estatura" type="text" inputmode="decimal" placeholder="Ej.: 168">
+              <span class="err-msg">Escribe tu estatura en cm (entre 100 y 230).</span>
+            </div>
+            <div class="field" data-f="datos-peso">
+              <label for="d-peso">Peso inicial (kg) <span class="req">*</span></label>
+              <input id="d-peso" name="pesoInicial" type="text" inputmode="decimal" placeholder="Ej.: 74,5">
+              <span class="hint">Puedes usar coma o punto: 74,5 o 74.5.</span>
+              <span class="err-msg">Escribe tu peso actual en kg.</span>
+            </div>
+            <div class="field" data-f="datos-peso-obj">
+              <label for="d-peso-obj">Peso objetivo (kg)</label>
+              <input id="d-peso-obj" name="pesoObjetivo" type="text" inputmode="decimal" placeholder="Ej.: 65">
+              <span class="hint">El peso al que quieres llegar. Opcional.</span>
+              <span class="err-msg">Escribe un peso objetivo válido en kg, o déjalo vacío.</span>
+            </div>
+            <div class="field" data-f="datos-nivel">
+              <label for="d-nivel">Nivel de entrenamiento <span class="req">*</span></label>
+              <select id="d-nivel" name="nivel">
+                <option value="">Toca para elegir…</option>
+                <option value="Principiante">Principiante (estoy empezando)</option>
+                <option value="Intermedio">Intermedio (ya entreno con regularidad)</option>
+                <option value="Avanzado">Avanzado (llevo años entrenando)</option>
+              </select>
+              <span class="err-msg">Elige tu nivel.</span>
+            </div>
+            <div class="field" data-f="datos-tipo">
+              <label for="d-tipo">Tipo de entrenamiento <span class="req">*</span></label>
+              <select id="d-tipo" name="tipoEntrenamiento">
+                <option value="">Toca para elegir…</option>
+                <option value="Presencial">Presencial (en el gimnasio)</option>
+                <option value="Online">Online (a distancia)</option>
+                <option value="Mixto">Mixto (presencial y online)</option>
+              </select>
+              <span class="err-msg">Elige cómo vas a entrenar.</span>
+            </div>
+            <div class="field full" data-f="datos-salud">
+              <label for="d-salud">Salud o lesiones</label>
+              <textarea id="d-salud" name="salud" maxlength="1000" placeholder="Ej.: Lesión de rodilla derecha, presión alta controlada… Si no tienes nada, escribe: Ninguna"></textarea>
+              <span class="hint">Cuéntale a tu entrenador cualquier lesión, operación o condición que deba tener en cuenta al armar tu rutina.</span>
+              <span class="err-msg">Ese texto es muy largo (máximo 1000 caracteres).</span>
+            </div>
+            <div class="field full" data-f="datos-observaciones">
+              <label for="d-observaciones">Observaciones</label>
+              <textarea id="d-observaciones" name="observaciones" maxlength="1000" placeholder="Horario en que puedes entrenar, experiencia previa, algo más que quieras decir…"></textarea>
+              <span class="err-msg">Ese texto es muy largo (máximo 1000 caracteres).</span>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-green" id="d-enviar" style="width:100%">Enviar mis datos a mi entrenador</button>
+            <p class="legal">Tus datos van directo a tu entrenador para que los revise en su app. Desde esta página nadie puede ver los datos de otra persona.</p>
+          </div>
+        </form>
+      </div>
+
+      <div id="datos-ok" hidden>
+        <div class="success-head">
+          <div class="check" aria-hidden="true">✓</div>
+          <h2 id="datos-ok-titulo" tabindex="-1">Datos enviados a tu entrenador</h2>
+          <p class="sub" style="margin-left:auto;margin-right:auto">Ya llegaron. Tu entrenador los revisará en su app y te confirmará por WhatsApp. Si necesitas corregir algo, avísale por WhatsApp: no hace falta enviar el formulario otra vez.</p>
+        </div>
+        <div class="stack">
+          <button class="btn btn-dark" data-goto="progreso" style="width:100%">Ver mi progreso con mi código BF-PROG-</button>
+        </div>
+      </div>
+    </section>
   </div>
 
   <footer>
     <div class="slogan">Transforma tu cuerpo, transforma tu vida</div>
     <p>BURRELL FITNESS · Portal del Cliente — Este portal es solo para clientes. No es la app de administración del entrenador.</p>
-    <p>Versión del portal: 23 de noviembre de 2026 · Si tu copia no muestra esta fecha arriba, pídele a tu entrenador el archivo nuevo.</p>
+    <p>Versión del portal: 17 de diciembre de 2026 · Si tu copia no muestra esta fecha arriba, pídele a tu entrenador el archivo nuevo.</p>
   </footer>
 </div>
 
@@ -499,7 +640,7 @@ if(esIOS){ $("ios-help").open=true; }
 function parseNum(v){ if(v==null) return NaN; return parseFloat(String(v).replace(/\s/g,"").replace(",",".")); }
 function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(function(){t.classList.remove("show");},2600);}
 function showView(name){
-  var views=["registro","entrar","progreso"];
+  var views=["registro","entrar","progreso","datos"];
   views.forEach(function(v){
     $("view-"+v).classList.toggle("active", v===name);
     var tab=$("tab-"+v); tab.classList.toggle("active", v===name); tab.setAttribute("aria-selected", v===name?"true":"false");
@@ -808,6 +949,148 @@ function renderProgreso(d){
   $("prog-nota").innerHTML= d.notaEntrenador? '<div class="notice"><b>Nota de tu entrenador:</b> '+esc(d.notaEntrenador)+"</div>":"";
 }
 renderPerfil();
+})();
+</script>
+
+<script>
+/* ===== COMPLETAR MIS DATOS =====
+   El enlace que envía el entrenador trae en el fragmento (#) la clave pública
+   de envío (k) y su identificador (o). La clave no se guarda en el teléfono,
+   no se muestra en pantalla y solo sirve para ENVIAR este formulario:
+   desde aquí no se puede leer ningún dato de nadie. */
+(function(){
+"use strict";
+var URL_ENVIO = "https://oqzcgfgdcchrdyckialr.supabase.co/rest/v1/client_intake_submissions";
+function $(id){ return document.getElementById(id); }
+var params;
+try { params = new URLSearchParams((location.hash || "").replace(/^#/, "")); }
+catch(e){ params = new URLSearchParams(); }
+var clave = (params.get("k") || "").trim();
+var owner = (params.get("o") || "").trim();
+var enlaceOk = clave.length >= 20 && !/\s/.test(clave) &&
+  /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.test(owner);
+if(!enlaceOk){ $("datos-enlace-alert").hidden = false; }
+/* Si el enlace trae k/o, abrir directo en el formulario. */
+if(params.has("k") || params.has("o")){
+  setTimeout(function(){ var t = $("tab-datos"); if(t) t.click(); }, 60);
+}
+function num(v){ return parseFloat(String(v == null ? "" : v).replace(/\s/g, "").replace(",", ".")); }
+function campo(nombre){ return document.querySelector('.field[data-f="' + nombre + '"]'); }
+function marcar(nombre, malo, input){
+  var f = campo(nombre); if(f) f.classList.toggle("err", !!malo);
+  if(input) input.setAttribute("aria-invalid", malo ? "true" : "false");
+  return !malo;
+}
+function edadDe(fecha){
+  var p = fecha.split("-"); if(p.length !== 3) return null;
+  var n = new Date(+p[0], +p[1] - 1, +p[2]); if(isNaN(n)) return null;
+  var hoy = new Date(), e = hoy.getFullYear() - n.getFullYear();
+  var m = hoy.getMonth() - n.getMonth();
+  if(m < 0 || (m === 0 && hoy.getDate() < n.getDate())) e--;
+  return e;
+}
+var nacimiento = $("d-nacimiento");
+nacimiento.max = new Date().toISOString().slice(0, 10);
+nacimiento.addEventListener("change", function(){
+  var e = nacimiento.value ? edadDe(nacimiento.value) : null;
+  $("d-edad").textContent = (e != null && e >= 0)
+    ? "Tu edad: " + e + " años."
+    : "Con tu fecha de nacimiento tu entrenador sabe tu edad exacta.";
+});
+$("form-datos").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  var alertBox = $("datos-alert");
+  alertBox.classList.remove("show"); alertBox.textContent = "";
+  var nombre = $("d-nombre").value.trim();
+  var telefono = $("d-telefono").value.trim();
+  var fecha = nacimiento.value;
+  var sexo = $("d-sexo").value;
+  var objetivoEl = document.querySelector('input[name="objetivo"]:checked');
+  var objetivo = objetivoEl ? objetivoEl.value : "";
+  var estatura = num($("d-estatura").value);
+  var peso = num($("d-peso").value);
+  var pesoObjTxt = $("d-peso-obj").value.trim();
+  var pesoObj = pesoObjTxt ? num(pesoObjTxt) : null;
+  var nivel = $("d-nivel").value;
+  var tipo = $("d-tipo").value;
+  var salud = $("d-salud").value.trim();
+  var obs = $("d-observaciones").value.trim();
+  var edad = fecha ? edadDe(fecha) : null;
+  var ok = true, primero = null;
+  function check(nombreCampo, malo, input){
+    if(!marcar(nombreCampo, malo, input)){ ok = false; if(!primero) primero = input; }
+  }
+  check("datos-nombre", nombre.length < 2 || nombre.length > 120, $("d-nombre"));
+  check("datos-telefono", telefono.replace(/\D/g, "").length < 7 || telefono.length > 30, $("d-telefono"));
+  check("datos-nacimiento", !fecha || edad == null || edad < 0 || edad > 110 || fecha < "1920-01-01", nacimiento);
+  check("datos-sexo", !sexo, $("d-sexo"));
+  check("datos-objetivo", !objetivo, $("d-obj-masa"));
+  check("datos-estatura", !(estatura >= 100 && estatura <= 230), $("d-estatura"));
+  check("datos-peso", !(peso >= 20 && peso <= 500), $("d-peso"));
+  check("datos-peso-obj", pesoObjTxt !== "" && !(pesoObj >= 20 && pesoObj <= 500), $("d-peso-obj"));
+  check("datos-nivel", !nivel, $("d-nivel"));
+  check("datos-tipo", !tipo, $("d-tipo"));
+  check("datos-salud", salud.length > 1000, $("d-salud"));
+  check("datos-observaciones", obs.length > 1000, $("d-observaciones"));
+  if(!ok){
+    alertBox.textContent = "Revisa los campos marcados en rojo y vuelve a tocar Enviar.";
+    alertBox.classList.add("show");
+    if(primero) primero.focus();
+    return;
+  }
+  if(!enlaceOk){
+    alertBox.textContent = "Este enlace está incompleto: falta el código de envío de tu entrenador, así que tus datos no se pueden enviar desde aquí. Pídele que te envíe de nuevo el enlace completo.";
+    alertBox.classList.add("show");
+    alertBox.scrollIntoView({behavior:"smooth", block:"center"});
+    return;
+  }
+  var btn = $("d-enviar");
+  btn.disabled = true; btn.textContent = "Enviando…";
+  fetch(URL_ENVIO, {
+    method: "POST",
+    headers: {
+      "apikey": clave,
+      "Authorization": "Bearer " + clave,
+      "Content-Type": "application/json",
+      "Prefer": "return=minimal"
+    },
+    body: JSON.stringify({
+      owner_id: owner,
+      status: "pending",
+      name: nombre,
+      phone: telefono,
+      birth_date: fecha,
+      sex: sexo,
+      goal: objetivo,
+      height_cm: estatura,
+      initial_weight_kg: peso,
+      target_weight_kg: pesoObj,
+      level: nivel,
+      training_type: tipo,
+      health_notes: salud || null,
+      observations: obs || null
+    })
+  }).then(function(res){
+    if(res.ok){
+      $("datos-form-wrap").hidden = true;
+      $("datos-ok").hidden = false;
+      $("datos-ok-titulo").focus();
+      window.scrollTo({top: document.querySelector(".tabs").offsetTop - 10, behavior:"smooth"});
+      return;
+    }
+    btn.disabled = false; btn.textContent = "Enviar mis datos a mi entrenador";
+    alertBox.textContent = (res.status === 400 || res.status === 401 || res.status === 403 || res.status === 404)
+      ? "No se pudo enviar: parece que el enlace no es válido o está incompleto. Pide a tu entrenador que te envíe de nuevo el enlace completo y vuelve a intentarlo. Tus datos siguen escritos aquí."
+      : "No se pudo enviar en este momento. Revisa tu conexión y vuelve a tocar Enviar: tus datos siguen escritos aquí.";
+    alertBox.classList.add("show");
+    alertBox.scrollIntoView({behavior:"smooth", block:"center"});
+  }).catch(function(){
+    btn.disabled = false; btn.textContent = "Enviar mis datos a mi entrenador";
+    alertBox.textContent = "No se pudo enviar: parece que no hay conexión. Revisa tu internet y vuelve a tocar Enviar: tus datos siguen escritos aquí.";
+    alertBox.classList.add("show");
+    alertBox.scrollIntoView({behavior:"smooth", block:"center"});
+  });
+});
 })();
 </script>
 </body>
